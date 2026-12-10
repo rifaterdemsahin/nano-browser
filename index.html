@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Nanobrowser on macOS</title>
+<meta name="description" content="Install, build and load the Nanobrowser Chrome extension on macOS, with screenshots of each step.">
+<style>
+  :root { color-scheme: light dark; --bg: #fafafa; --fg: #1c1e21; --muted: #5c636b; --line: #d9dde1; --link: #0b62c4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --fg: #e8eaed; --muted: #a0a7af; --line: #33383e; --link: #7ab7ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 48px 20px 72px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.3rem; margin: 48px 0 8px; }
+  a { color: var(--link); }
+  pre { background: #1e1e1e; color: #f0f0f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+  figure { margin: 20px 0 0; }
+  figure + figure { margin-top: 32px; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  p code, li code { overflow-wrap: anywhere; }
+  figcaption, footer { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Building Nanobrowser on macOS</h1>
+  <p><a href="https://github.com/nanobrowser/nanobrowser">Nanobrowser</a> is an open-source Chrome extension for AI web automation. These are the steps and terminal output from building version 0.3.0 from source.</p>
+
+  <h2>1. Clone and install</h2>
+  <pre><code>brew install git node pnpm
+git clone https://github.com/nanobrowser/nanobrowser.git
+cd nanobrowser
+pnpm install</code></pre>
+  <figure>
+    <a href="images/01-clone-and-install.jpeg"><img src="images/01-clone-and-install.jpeg" width="1444" height="1600" alt="Terminal: git clone of nanobrowser followed by pnpm install adding 657 packages"></a>
+    <figcaption>Cloning the repository and installing 657 packages.</figcaption>
+  </figure>
+  <figure>
+    <a href="images/02-install-finished.jpeg"><img src="images/02-install-finished.jpeg" width="1600" height="1208" loading="lazy" alt="Terminal: pnpm install finishing in 18.7 seconds after wxt prepare"></a>
+    <figcaption>The install finishes in 18.7 seconds. The build worked with the ignored build script warning left as is.</figcaption>
+  </figure>
+
+  <h2>2. Build the extension</h2>
+  <pre><code>pnpm build</code></pre>
+  <figure>
+    <a href="images/03-build.jpeg"><img src="images/03-build.jpeg" width="1433" height="1600" loading="lazy" alt="Terminal: pnpm build listing the files written to dist, 4.25 MB in total"></a>
+    <figcaption>The built extension is written to <code>dist/</code>, 4.25 MB in total.</figcaption>
+  </figure>
+
+  <h2>3. Load it in Chrome</h2>
+  <ol>
+    <li>Open <code>chrome://extensions</code>.</li>
+    <li>Turn on <strong>Developer mode</strong>.</li>
+    <li>Click <strong>Load unpacked</strong> and select the <code>dist</code> folder.</li>
+  </ol>
+
+  <h2>4. Connect DeepSeek through DeepInfra</h2>
+  <p>In <strong>Settings → Providers</strong>, add an <strong>OpenAI-compatible</strong> provider with the address <code>https://api.deepinfra.com/v1/openai</code>, your own key, and the model <code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code>. The <a href="https://github.com/rifaterdemsahin/nano-browser/blob/main/GUIDE.md">guide</a> has every step.</p>
+  <figure>
+    <a href="images/04-deepinfra-settings.png"><img src="images/04-deepinfra-settings.png" width="1200" height="900" loading="lazy" alt="Nanobrowser settings with a DeepInfra provider and a green check beside the DeepSeek model"></a>
+    <figcaption>The green check means the model connected and can call tools.</figcaption>
+  </figure>
+
+  <h2>5. Give it a task</h2>
+  <p>Open the side panel with <code>Alt+Shift+N</code> and say what you want done.</p>
+  <figure>
+    <a href="images/05-deepseek-chat.png"><img src="images/05-deepseek-chat.png" width="460" height="900" loading="lazy" style="max-width:460px" alt="Chat panel: the agent opens Hacker News, clicks new and lists three stories"></a>
+    <figcaption>DeepSeek opens Hacker News, clicks "new" and lists three stories in 10 seconds.</figcaption>
+  </figure>
+
+  <footer><a href="https://github.com/rifaterdemsahin/nano-browser">Repository</a> · <a href="https://github.com/rifaterdemsahin/nano-browser/blob/main/install.md">Install notes</a> · <a href="https://github.com/rifaterdemsahin/nano-browser/blob/main/LOGIC.md">How it thinks</a></footer>
+</main>
+</body>
+</html>

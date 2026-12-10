@@ -1,5 +1,12 @@
 # nano-browser
 
+**Live page:** https://rifaterdemsahin.github.io/nano-browser/ (build walkthrough with screenshots)
+
+- [GUIDE.md](GUIDE.md): run Nanobrowser with DeepSeek V4.1 Flash 1017 on DeepInfra
+- [LOGIC.md](LOGIC.md): how the agent thinks, the setup decisions and the test results
+- [nanobrowser/](nanobrowser/): the extension's source code
+- [install.md](install.md): install notes
+
 There is no official DeepSeek browser extension, so you need an open-source BYOK (Bring Your Own Key) browser agent extension that lets you configure a custom OpenAI-compatible API endpoint and set the model ID to `deepseek-flash` (which routes to **DeepSeek-V4.1-Flash-1017** on DeepSeek's API) or `deepseek-v4.1-flash-1017` on third-party hosts.
 
 ### Recommended Extensions & Tools
